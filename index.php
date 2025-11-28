@@ -12,7 +12,7 @@ include __DIR__ . '/Private/connection Greenshift.php';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cineflex</title>
+    <title>Greenshift</title>
     <link rel="icon" href="img/greenshift-logo.png">
     <link rel="stylesheet" href="css/stylesheet.css">
 </head>
