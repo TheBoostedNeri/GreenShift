@@ -33,11 +33,12 @@
             </div>
             <br>
             <div class="input">
-                <label for="PasswordCheck"></label>
+                <label for="ConfirmPassword"></label>
                 <br>
-                <input type="text" id="PasswordCheck" name="PasswordCheck" placeholder="Repeat your password" required>
+                <input type="text" id="ConfirmPassword" name="ConfirmPassword" placeholder="Repeat your password" required>
             </div>
         </div>
         <button type="submit" class="btn">Register</button>
     </form>
+    <a class="navLink" href="index.php?page=registerInstructor">Register as Instructor</a>
 </div>
