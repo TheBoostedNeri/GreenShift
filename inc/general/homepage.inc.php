@@ -52,8 +52,8 @@ foreach ($packages as $p):
         <div class="package-name"><?= htmlspecialchars($p['Name']) ?></div>
         <div class="price">€<?= $p['Price'] ?></div>
         <ul class="features fa-ul">
-            <li><span class="fa-li"><i class="fas fa-check-circle"></i></span><?= htmlspecialchars($p['Lessons']) ?> Driving Lessons</li>
-            <li><span class="fa-li"><i class="fas fa-check-circle"></i></span><?= htmlspecialchars($p['Description']) ?></li>
+            <li><span class="fa-li"><i class="fa-solid fa-book"></i></span><?= htmlspecialchars($p['Lessons']) ?> Driving Lessons</li>
+            <li><span class="fa-li"><i class="fas fa-check-circle"></i></span><?= htmlspecialchars($p['Description'] ?? '') ?></li>
         </ul>
         <a href="#" class="btn-primary">Choose <?= htmlspecialchars($p['Name']) ?></a>
     </div>
@@ -76,7 +76,10 @@ foreach ($packages as $p):
                 <div class="instructor-card">
                     <div class="instructor-initials"><?= $initials ?></div>
                     <div class="instructor-name"><?= $firstName . ' ' . $lastName ?></div>
-                    <p><i class="fa-solid fa-envelope"></i> <?= htmlspecialchars($instructor['Email']) ?></p>
+                    <p><i class="fa-solid fa-envelope"></i> <?= htmlspecialchars($instructor['Email'] ?? '') ?></p>
+                    <p><i class="fa-solid fa-phone"></i> <?= htmlspecialchars($instructor['PhoneNumber'] ?? 'Not available') ?></p>
+                    <p><i class="fa-solid fa-location-dot"></i> <?= htmlspecialchars($instructor['Address'] ?? 'Not available')?></p>
+                    <p><i class="fa-solid fa-car"></i> <?= htmlspecialchars($instructor['CarModel'] ?? 'Not assigned') ?></p>
                 </div>
             <?php endforeach; ?>
         </div>

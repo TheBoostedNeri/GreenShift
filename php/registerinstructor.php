@@ -54,4 +54,3 @@ if (!preg_match($passwordPattern, $password)) {
 
     header('Location: ../index.php?page=home');
 }
-?>

@@ -4,7 +4,7 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 $page = $_GET['page'] ?? 'General/homepage';
 
-include __DIR__ . '/Private/connection Greenshift.php';
+include __DIR__ . '/Private/ConnectionGreenshift.php';
 ?>
 
 <html lang="nl">
