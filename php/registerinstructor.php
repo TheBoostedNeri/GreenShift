@@ -1,56 +1,106 @@
-            <?php
+<?php
 session_start();
 include 'Private/ConnectionGreenshift.php';
 
-$firstname = $_POST['FirstName'];
-$infix = $_POST['Infix'];
-$surname = $_POST['Surname'];
-$email = $_POST['Email'];
-$password = $_POST['Password'];
-$confirmpassword = $_POST['ConfirmPassword'];
-$phonenumber = $_POST['PhoneNumber'];
-$address = $_POST['Address'];
-$licenseplate = $_POST['LicensePlate'];
-$carmodel = $_POST['CarModel'];
+$firstname      = $_POST['FirstName'];
+$infix          = $_POST['Infix'];
+$surname        = $_POST['Surname'];
+$email          = $_POST['Email'];
+$password       = $_POST['Password'];
+$confirmpassword= $_POST['ConfirmPassword'];
+$phonenumber    = $_POST['PhoneNumber'];
+$address        = $_POST['Address'];
+$licenseplate   = $_POST['LicensePlate'];
+$carmodel       = $_POST['CarModel'];
 
+
+// -----------------------------
+//  1. Check if email is used
+// -----------------------------
 $sql = 'SELECT Email FROM user WHERE Email = :Email';
 $statement = $pdo->prepare($sql);
-$statement->bindparam(":Email", $email);
+$statement->bindParam(":Email", $email);
 $statement->execute();
 $result = $statement->fetch(PDO::FETCH_ASSOC);
 
 if ($result) {
-    $_SESSION['Error'] = "This email is already in use";
-    header("Location: ../index.php?page=Register-Page");
+    $_SESSION['Error'] = "This email is already in use.";
+    header("Location: ../index.php?page=registerInstructor");
     exit;
 }
 
-// Check if passwords match
+
+// -----------------------------
+//  2. Check if passwords match
+// -----------------------------
 if ($password !== $confirmpassword) {
     $_SESSION['Error'] = "Passwords do not match.";
-    header("Location: ../index.php?page=Register");
+    header("Location: ../index.php?page=registerInstructor");
     exit;
 }
 
-// Check password strength
+
+// -----------------------------
+//  3. Check password strength
+// -----------------------------
 $passwordPattern = '/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/';
 
 if (!preg_match($passwordPattern, $password)) {
-    $_SESSION['Error'] = "Password must contain at least one uppercase letter, one lowercase letter, one number, and one special character.";
-    header("Location: ../index.php?page=Register");
+    $_SESSION['Error'] = "Password must contain at least one uppercase, one lowercase, a number and a special character.";
+    header("Location: ../index.php?page=registerInstructor");
     exit;
-} else {
-    $_SESSION['Success'] = "You have been registered";
-    $sql = 'INSERT INTO user VALUES(NULL, :Email, :Password, :Role, :Username, :FirstName, :Infix, :Surname, NULL, NULL, NULL)';
-    $stmt = $pdo->prepare($sql);
-    $stmt->bindparam(':Email', $email);
-    $stmt->bindparam(':Password', $password);
-    $stmt->bindvalue(':Role', 'User');
-    $stmt->bindparam(':Username', $username);
-    $stmt->bindparam(':FirstName', $firstname);
-    $stmt->bindparam(':Infix', $infix);
-    $stmt->bindparam(':Surname', $surname);
-    $stmt->execute();
-
-    header('Location: ../index.php?page=home');
 }
+
+
+// -----------------------------
+//  4. Hash password
+// -----------------------------
+$hashedPassword = password_hash($password, PASSWORD_DEFAULT);
+
+
+// -----------------------------
+//  5. Insert into user table
+// -----------------------------
+$sqlUser = "INSERT INTO user (UserId, Email, Password, UserRoleId, Username, FirstName, Infix, LastName, LessonPacket, RemainingLessons)
+            VALUES (NULL, :Email, :Password, :Role, NULL, :FirstName, :Infix, :Surname, NULL, NULL)";
+
+$stmt = $pdo->prepare($sqlUser);
+$stmt->bindParam(':Email', $email);
+$stmt->bindParam(':Password', $hashedPassword);
+$stmt->bindValue(':Role', 2);
+$stmt->bindParam(':FirstName', $firstname);
+$stmt->bindParam(':Infix', $infix);
+$stmt->bindParam(':Surname', $surname);
+$stmt->execute();
+
+
+// -----------------------------
+//  6. Get newly created UserId
+// -----------------------------
+$lastUserId = $pdo->lastInsertId();
+
+
+// -----------------------------
+//  7. Insert instructor details
+// -----------------------------
+$sqlInstructor = "INSERT INTO drivinginstructor 
+                   (DrivingInstructorId, InstructorUserId, PhoneNumber, Address, LicensePlate, ModelName)
+                   VALUES (NULL, :UserId, :PhoneNumber, :Address, :LicensePlate, :ModelName)";
+
+$stmt2 = $pdo->prepare($sqlInstructor);
+$stmt2->bindParam(':UserId',      $lastUserId);
+$stmt2->bindParam(':PhoneNumber', $phonenumber);
+$stmt2->bindParam(':Address',     $address);
+$stmt2->bindParam(':LicensePlate', $licenseplate);
+$stmt2->bindParam(':ModelName',   $carmodel);
+$stmt2->execute();
+
+
+// -----------------------------
+//  8. Success
+// -----------------------------
+$_SESSION['Success'] = "Instructor successfully registered!";
+header("Location: ../index.php?page=home");
+exit;
+
+?>

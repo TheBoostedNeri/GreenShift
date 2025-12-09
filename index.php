@@ -2,9 +2,9 @@
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
-$page = $_GET['page'] ?? 'General/homepage';
+$page = $_GET['page'] ?? 'general/homepage';
 
-include __DIR__ . '/Private/ConnectionGreenshift.php';
+include __DIR__ . 'Private/connectionGreenshift.php';
 ?>
 
 <html lang="nl">
@@ -15,7 +15,6 @@ include __DIR__ . '/Private/ConnectionGreenshift.php';
     <title>Greenshift</title>
     <link rel="icon" href="img/greenshift-logo.png">
     <link rel="stylesheet" href="css/stylesheet.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 </head>
 <body>
 
