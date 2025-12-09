@@ -2,9 +2,9 @@
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
-$page = $_GET['page'] ?? 'General/homepage';
+$page = $_GET['page'] ?? 'general/homepage';
 
-include __DIR__ . '/Private/connection Greenshift.php';
+include __DIR__ . 'Private/connectionGreenshift.php';
 ?>
 
 <html lang="nl">
@@ -12,7 +12,7 @@ include __DIR__ . '/Private/connection Greenshift.php';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cineflex</title>
+    <title>Greenshift</title>
     <link rel="icon" href="img/greenshift-logo.png">
     <link rel="stylesheet" href="css/stylesheet.css">
 </head>
