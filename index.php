@@ -4,7 +4,7 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 $page = $_GET['page'] ?? 'general/homepage';
 
-include __DIR__ . 'Private/connectionGreenshift.php';
+include __DIR__ . '/Private/ConnectionGreenshift.php';
 ?>
 
 <html lang="nl">
@@ -20,7 +20,7 @@ include __DIR__ . 'Private/connectionGreenshift.php';
 
 <?php
 include 'inc/navbar/navbar.inc.php';
-include 'inc/' . htmlspecialchars($page) . '.inc.php';
+include 'inc/general/' . htmlspecialchars($page) . '.inc.php';
 ?>
 </body>
 </html>
