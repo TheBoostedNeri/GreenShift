@@ -27,13 +27,13 @@
             <div class="input">
                 <label for="Password"></label>
                 <br>
-                <input type="text" id="Password" name="Password" placeholder="Password" required>
+                <input type="password" id="Password" name="Password" placeholder="Password" required>
             </div>
             <br>
             <div class="input">
                 <label for="ConfirmPassword"></label>
                 <br>
-                <input type="text" id="ConfirmPassword" name="ConfirmPassword" placeholder="Repeat your password" required>
+                <input type="password" id="ConfirmPassword" name="ConfirmPassword" placeholder="Repeat your password" required>
             </div>
         </div>
         <div class="inputBox">

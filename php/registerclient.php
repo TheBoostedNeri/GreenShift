@@ -17,14 +17,12 @@ $result = $statement->fetch(PDO::FETCH_ASSOC);
 
 if ($result) {
     $_SESSION['Error'] = "This email is already in use";
-    header("Location: ../index.php?page=registerClient");
     exit;
 }
 
 // Check if passwords match
 if ($password !== $confirmpassword) {
     $_SESSION['Error'] = "Passwords do not match.";
-    header("Location: ../index.php?page=registerClient");
     exit;
 }
 
@@ -33,19 +31,17 @@ $passwordPattern = '/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%
 
 if (!preg_match($passwordPattern, $password)) {
     $_SESSION['Error'] = "Password must contain at least one uppercase letter, one lowercase letter, one number, and one special character.";
-    header("Location: ../index.php?page=registerClient");
     exit;
 } 
 
 
-
-else {
+  $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
     
     $_SESSION['Success'] = "You have been registered";
     $sql = 'INSERT INTO user VALUES(NULL, :FirstName, :Infix, :LastName, :Email, :Password, :UserRoleId)';
     $stmt = $pdo->prepare($sql);
     $stmt->bindparam(':FirstName', $firstname);
-    $stmt->bindparam(':Infix', $password);
+    $stmt->bindparam(':Infix', $infix);
     $stmt->bindparam(':LastName', $lastname);
     $stmt->bindparam(':Email', $email);
     $stmt->bindparam(':Password', $password);
@@ -53,9 +49,7 @@ else {
     $stmt->execute();
 
 
-}
 
-$hashedPassword = password_hash($password, PASSWORD_DEFAULT);
 $lastUserId = $pdo->lastInsertId();
 
 $sqlInstructor = "INSERT INTO students 

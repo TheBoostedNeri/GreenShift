@@ -35,7 +35,7 @@
                 <div class="input">
                     <label for="ConfirmPassword"></label>
                     <br>
-                    <input type="text" id="ConfirmPassword" name="ConfirmPassword" placeholder="Repeat your password" required>
+                    <input type="password" id="ConfirmPassword" name="ConfirmPassword" placeholder="Repeat your password" required>
                 </div>
             </div>
             <button type="submit" class="btn">Register</button>
