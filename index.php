@@ -19,7 +19,7 @@ include __DIR__ . 'Private/connectionGreenshift.php';
 <body>
 
 <?php
-include 'inc/navbar/navbar.inc.php';
+include 'inc/navbar.inc.php';
 include 'inc/' . htmlspecialchars($page) . '.inc.php';
 ?>
 </body>
