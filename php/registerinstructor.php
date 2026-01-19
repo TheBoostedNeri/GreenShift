@@ -1,10 +1,10 @@
 <?php
 session_start();
-include 'Private/ConnectionGreenshift.php';
+include '../Private/ConnectionGreenshift.php';
 
 $firstname      = $_POST['FirstName'];
 $infix          = $_POST['Infix'];
-$surname        = $_POST['Surname'];
+$lastname        = $_POST['LastName'];
 $email          = $_POST['Email'];
 $password       = $_POST['Password'];
 $confirmpassword= $_POST['ConfirmPassword'];
@@ -61,16 +61,16 @@ $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
 // -----------------------------
 //  5. Insert into user table
 // -----------------------------
-$sqlUser = "INSERT INTO user (UserId, Email, Password, UserRoleId, Username, FirstName, Infix, LastName, LessonPacket, RemainingLessons)
-            VALUES (NULL, :Email, :Password, :Role, NULL, :FirstName, :Infix, :Surname, NULL, NULL)";
+$sqlUser = "INSERT INTO user (UserId, FirstName, Infix, LastName, Email, Password, UserRoleId)
+            VALUES (NULL, :FirstName, :Infix, :LastName, :Email, :Password, :UserRoleId)";
 
 $stmt = $pdo->prepare($sqlUser);
-$stmt->bindParam(':Email', $email);
-$stmt->bindParam(':Password', $hashedPassword);
-$stmt->bindValue(':Role', 2);
 $stmt->bindParam(':FirstName', $firstname);
 $stmt->bindParam(':Infix', $infix);
-$stmt->bindParam(':Surname', $surname);
+$stmt->bindParam(':LastName', $lastname);
+$stmt->bindParam(':Email', $email);
+$stmt->bindParam(':Password', $hashedPassword);
+$stmt->bindValue(':UserRoleId', '2');
 $stmt->execute();
 
 
@@ -83,7 +83,7 @@ $lastUserId = $pdo->lastInsertId();
 // -----------------------------
 //  7. Insert instructor details
 // -----------------------------
-$sqlInstructor = "INSERT INTO drivinginstructor 
+$sqlInstructor = "INSERT INTO drivinginstructors 
                    (DrivingInstructorId, InstructorUserId, PhoneNumber, Address, LicensePlate, ModelName)
                    VALUES (NULL, :UserId, :PhoneNumber, :Address, :LicensePlate, :ModelName)";
 
@@ -100,7 +100,7 @@ $stmt2->execute();
 //  8. Success
 // -----------------------------
 $_SESSION['Success'] = "Instructor successfully registered!";
-header("Location: ../index.php?page=home");
+header("Location: ../index.php?page=homepage");
 exit;
 
 ?>

@@ -14,9 +14,9 @@
             </div>
             <br>
             <div class="input">
-                <label for="Surname"></label>
+                <label for="LastName"></label>
                 <br>
-                <input type="text" id="Surname" name="Surname" placeholder="Surname" required>
+                <input type="text" id="LastName" name="LastName" placeholder="LastName" required>
             </div>
             <div class="input">
                 <label for="Email"></label>
@@ -27,20 +27,20 @@
             <div class="input">
                 <label for="Password"></label>
                 <br>
-                <input type="text" id="Password" name="Password" placeholder="Password" required>
+                <input type="password" id="Password" name="Password" placeholder="Password" required>
             </div>
             <br>
             <div class="input">
                 <label for="ConfirmPassword"></label>
                 <br>
-                <input type="text" id="ConfirmPassword" name="ConfirmPassword" placeholder="Repeat your password" required>
+                <input type="password" id="ConfirmPassword" name="ConfirmPassword" placeholder="Repeat your password" required>
             </div>
         </div>
         <div class="inputBox">
             <div class="input">
                 <label for="PhoneNumber"></label>
                 <br>
-                <input type="text" id="PhoneNumber" name="PhoneNumber" placeholder="Phone number" required>
+                <input type="number" id="PhoneNumber" name="PhoneNumber" placeholder="Phone number" required min="1" max="10">
             </div>
             <br>
             <div class="input">
