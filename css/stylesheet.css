@@ -399,3 +399,17 @@ input:focus {
         width: 100%;
     }
 }
+
+/* Animations */
+.most-expensive-glow {
+    animation: mostExpensiveGlow 1.5s infinite alternate;
+}
+
+@keyframes mostExpensiveGlow {
+    from {
+        box-shadow: 0 0 10px #92ff90, 0 0 20px #048e00, 0 0 30px #048e00;
+    }
+    to {
+        box-shadow: 0 0 20px #339a2f, 0 0 30px #048e00, 0 0 40px #048e00;
+    }
+}

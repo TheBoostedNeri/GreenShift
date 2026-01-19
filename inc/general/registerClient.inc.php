@@ -1,5 +1,5 @@
     <div class="inputField">
-        <form action="php/registerClient.php" method="post">
+        <form action="../../php/registerclient.php" method="post">
             <div class="inputBox">
                 <div class="input">
                     <label for="FirstName"></label>

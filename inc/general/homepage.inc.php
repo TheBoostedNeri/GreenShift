@@ -5,10 +5,21 @@ ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 
+include "Private/ConnectionGreenshift.php";
 // Fetch lesson packages
 $stmtPackages = $pdo->prepare("SELECT * FROM LessonPackages WHERE Active = 1");
 $stmtPackages->execute();
 $packages = $stmtPackages->fetchAll(PDO::FETCH_ASSOC);
+
+// Determine the most expensive package
+$mostExpensivePrice = 0;
+if (!empty($packages)) {
+    foreach ($packages as $p) {
+        if ($p['Price'] > $mostExpensivePrice) {
+            $mostExpensivePrice = $p['Price'];
+        }
+    }
+}
 
 // Fetch instructors
 $stmtInstructors = $pdo->prepare("SELECT * FROM User WHERE UserRoleId = 2");
@@ -44,8 +55,8 @@ foreach ($packages as $p):
     if ($index === 2) {
         $cardClasses .= ' featured-glow';
     }
-    if (stripos($p['Name'], 'intensive') !== false) {
-        $cardClasses .= ' intensive-glow';
+    if ($p['Price'] == $mostExpensivePrice) {
+        $cardClasses .= ' most-expensive-glow';
     }
 ?>
     <div class="<?= $cardClasses ?>">
