@@ -1,4 +1,4 @@
-            <?php
+<?php
 session_start();
 include '../Private/ConnectionGreenshift.php';
 
@@ -44,7 +44,7 @@ if (!preg_match($passwordPattern, $password)) {
     $stmt->bindparam(':Infix', $infix);
     $stmt->bindparam(':LastName', $lastname);
     $stmt->bindparam(':Email', $email);
-    $stmt->bindparam(':Password', $password);
+    $stmt->bindparam(':Password', $hashedPassword);
     $stmt->bindvalue(':UserRoleId', '3');
     $stmt->execute();
 

@@ -1,61 +1,50 @@
-/* Base alert styling */
-.alertError,
-.alertSuccess {
-    position: relative;
-    padding: 15px 45px 15px 20px;
-    margin: 15px 0;
-    border-radius: 8px;
-    font-size: 15px;
-    font-weight: 500;
+body {
+    min-height: 100vh;
     display: flex;
     align-items: center;
-    animation: slideDown 0.4s ease;
+    justify-content: center;
+    background: #6f97c4;
 }
 
-/* Error alert */
-.alertError {
-    background-color: #fdecea;
-    color: #b42318;
-    border-left: 5px solid #e03131;
+.calendar {
+    width: 380px;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.3);
 }
 
-/* Success alert */
-.alertSuccess {
-    background-color: #eafaf1;
-    color: #067647;
-    border-left: 5px solid #12b76a;
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
 }
 
-/* Close button */
-.btn-close {
-    position: absolute;
-    right: 15px;
-    top: 50%;
-    transform: translateY(-50%);
-    background: none;
+.header button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     border: none;
-    font-size: 18px;
+    border-radius: 50%;
+    background: #fff;
     cursor: pointer;
-    color: inherit;
-    opacity: 0.6;
+    width: 40px;
+    height: 40px;
+    box-shadow: 0 0 4px rgba(0,0,0,0.2);
 }
 
-.btn-close::before {
-    content: "×";
+.days {
+    display: grid;
+    grid-template-columns: repeat(7,1fr);
 }
 
-.btn-close:hover {
-    opacity: 1;
-}
-
-/* Slide animation */
-@keyframes slideDown {
-    from {
-        opacity: 0;
-        transform: translateY(-10px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+.day {
+    text-align: center;
+    padding: 5px;
+    color: #999fa6;
+    font-weight: 500;
 }
