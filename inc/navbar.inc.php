@@ -79,12 +79,12 @@
 <!-- Sliding nav with handle -->
 <div id="navWrapper" class="nav-wrapper">
     <div class="side-navbar">
-        <a href="index.php?page=dashboard">Home</a>
-        <a href="?page=info">Info</a>
-        <a href="?page=rijinstructeuragenda">About</a>
-        <a href="?page=register">Register</a>
+        <a href="?page=general/homepage">Home</a>
+        <a href="?page=instructor/dashboard">Info</a>
+        <a href="">About</a>
+        <a href="?page=general/registerClient">Register</a>
         <a href="?page=login">Login</a>
-        <a href="?greenshift/php/logout.php">logout</a>
+        <a href="../../Greenshift/php/logout.php">Logout</a>
     </div>
 
     <!-- Always-visible handle -->

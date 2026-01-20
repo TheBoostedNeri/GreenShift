@@ -1,7 +1,5 @@
 <?php
 
-include '../private/connection.php';
-
 
 /* =====================
    CHECK LOGGED-IN USER

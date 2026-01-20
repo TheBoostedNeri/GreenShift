@@ -1,64 +1,74 @@
-            <?php
+<?php
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
 session_start();
+
 include '../Private/ConnectionGreenshift.php';
 
-$firstname = $_POST['FirstName'];
-$infix = $_POST['Infix'];
-$lastname = $_POST['LastName'];
-$email = $_POST['Email'];
-$password = $_POST['Password'];
-$confirmpassword = $_POST['ConfirmPassword'];
+$firstname = $_POST['FirstName'] ?? '';
+$infix = $_POST['Infix'] ?? '';
+$lastname = $_POST['LastName'] ?? '';
+$email = $_POST['Email'] ?? '';
+$password = $_POST['Password'] ?? '';
+$confirmpassword = $_POST['ConfirmPassword'] ?? '';
 
-$sql = 'SELECT Email FROM user WHERE Email = :Email';
-$statement = $pdo->prepare($sql);
-$statement->bindparam(":Email", $email);
-$statement->execute();
-$result = $statement->fetch(PDO::FETCH_ASSOC);
+// Email check
+$sql = 'SELECT Email FROM `user` WHERE Email = :Email';
+$stmt = $pdo->prepare($sql);
+$stmt->bindParam(':Email', $email);
+$stmt->execute();
 
-if ($result) {
+if ($stmt->fetch()) {
     $_SESSION['Error'] = "This email is already in use";
+    header('Location: ../index.php?page=general/registerClient');
     exit;
 }
 
-// Check if passwords match
+// Password match
 if ($password !== $confirmpassword) {
-    $_SESSION['Error'] = "Passwords do not match.";
+    $_SESSION['Error'] = "Passwords do not match";
+    header('Location: ../index.php?page=general/registerClient');
     exit;
 }
 
-// Check password strength
-$passwordPattern = '/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/';
+// Password strength
+$passwordPattern = '/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/';
 
 if (!preg_match($passwordPattern, $password)) {
-    $_SESSION['Error'] = "Password must contain at least one uppercase letter, one lowercase letter, one number, and one special character.";
+    $_SESSION['Error'] = "Password is not strong enough";
+    header('Location: ../index.php?page=general/registerClient');
     exit;
-} 
+}
 
+// Hash password
+$hashedPassword = password_hash($password, PASSWORD_DEFAULT);
 
-  $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
-    
-    $_SESSION['Success'] = "You have been registered";
-    $sql = 'INSERT INTO user VALUES(NULL, :FirstName, :Infix, :LastName, :Email, :Password, :UserRoleId)';
-    $stmt = $pdo->prepare($sql);
-    $stmt->bindparam(':FirstName', $firstname);
-    $stmt->bindparam(':Infix', $infix);
-    $stmt->bindparam(':LastName', $lastname);
-    $stmt->bindparam(':Email', $email);
-    $stmt->bindparam(':Password', $password);
-    $stmt->bindvalue(':UserRoleId', '3');
-    $stmt->execute();
+// Insert user
+$sql = 'INSERT INTO `user`
+        (FirstName, Infix, LastName, Email, Password, UserRoleId)
+        VALUES (:FirstName, :Infix, :LastName, :Email, :Password, :RoleId)';
 
-
+$stmt = $pdo->prepare($sql);
+$stmt->bindParam(':FirstName', $firstname);
+$stmt->bindParam(':Infix', $infix);
+$stmt->bindParam(':LastName', $lastname);
+$stmt->bindParam(':Email', $email);
+$stmt->bindParam(':Password', $hashedPassword);
+$stmt->bindValue(':RoleId', 3);
+$stmt->execute();
 
 $lastUserId = $pdo->lastInsertId();
 
-$sqlInstructor = "INSERT INTO students 
-                   (StudentId, StudentUserId, StudentsInstructorId, LessonPacket, RemainingLessons)
-                   VALUES (NULL, :UserId, NULL, NULL, NULL)";
+// Insert student record
+$sqlStudent = 'INSERT INTO students
+               (StudentUserId)
+               VALUES (:UserId)';
 
-$stmt2 = $pdo->prepare($sqlInstructor);
-$stmt2->bindParam(':UserId',      $lastUserId);
+$stmt2 = $pdo->prepare($sqlStudent);
+$stmt2->bindParam(':UserId', $lastUserId);
 $stmt2->execute();
 
-    header('Location: ../index.php?page=homepage');
-?>
+// Success
+$_SESSION['Success'] = "You have been registered successfully";
+header('Location: ../index.php?page=general/homepage');
+exit;

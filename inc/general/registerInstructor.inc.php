@@ -63,5 +63,5 @@
         </div>
         <button type="submit" class="btn">Register</button>
     </form>
-    <a class="navLink" href="registerClient.inc.php">Register as Client</a>
+    <a class="navLink" href="?page=general/registerClient">Register as Client</a>
 </div>

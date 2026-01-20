@@ -4,11 +4,27 @@
  * Location: inc/Instructor/dashboard.inc.php
  */
 
-/** Security Check: Ensure only Instructors can access this page
-if (!isset($_SESSION['role']) || stripos($_SESSION['role'], 'Instructor') === false) {
-    header("Location: " . $base_dir . "index.php?page=User/login");
-    exit();
-} */
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+// ❌ Not logged in
+if (!isset($_SESSION['userid'])) {
+    header('Location: index.php?page=login');
+    exit;
+}
+
+// ❌ Logged in but NOT instructor
+if (
+    !isset($_SESSION['role']) ||
+    stripos($_SESSION['role'], 'Instructor') === false
+) {
+    $_SESSION = [];
+    session_destroy();
+
+    header('Location: index.php?page=login');
+    exit;
+}
 
 include __DIR__ . '/../../Private/ConnectionGreenshift.php';
 
@@ -17,15 +33,8 @@ ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 
-
-if (!isset($_SESSION['user_id'])) {
-    // Manually assign an existing Instructor's UserId from your database for testing.
-    // Replace '1' with a known Instructor's UserId.
-    $_SESSION['user_id'] = 1;
-}
-
 // Fetch Instructor Details (using the newly added columns)
-$user_id = $_SESSION['user_id'];
+$user_id = $_SESSION['userid'];
 $sql = "SELECT * FROM User WHERE UserId = :user_id";
 $stmt = $pdo->prepare($sql);
 $stmt->bindParam(':user_id', $user_id, PDO::PARAM_INT);

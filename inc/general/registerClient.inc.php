@@ -1,5 +1,24 @@
     <div class="inputField">
-        <form action="../../php/registerclient.php" method="post">
+        <?php
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
+
+        if (!empty($_SESSION['Error'])) {
+            echo '<div class="error-message">';
+            echo htmlspecialchars($_SESSION['Error']);
+            echo '</div>';
+            unset($_SESSION['Error']); // IMPORTANT: clear after showing
+        }
+
+        if (!empty($_SESSION['Success'])) {
+            echo '<div class="success-message">';
+            echo htmlspecialchars($_SESSION['Success']);
+            echo '</div>';
+            unset($_SESSION['Success']);
+        }
+        ?>
+        <form action="php/registerclient.php" method="post">
             <div class="inputBox">
                 <div class="input">
                     <label for="FirstName"></label>
@@ -23,7 +42,7 @@
                 <div class="input">
                     <label for="Email"></label>
                     <br>
-                    <input type="text" id="Email" name="Email" placeholder="Email" required>
+                    <input type="email" id="Email" name="Email" placeholder="Email" required>
                 </div>
                 <br>
                 <div class="input">
@@ -40,5 +59,5 @@
             </div>
             <button type="submit" class="btn">Register</button>
         </form>
-        <a class="navLink" href="index.php?page=registerInstructor">Register as Instructor</a>
+        <a class="navLink" href="?page=general/registerInstructor">Register as Instructor</a>
     </div>

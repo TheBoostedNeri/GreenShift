@@ -1,6 +1,4 @@
-welp here we are
 <?php
-include '../private/connection.php';
 
 if (!isset($_SESSION['userid'])) {
     header("Location: index.php?page=login");

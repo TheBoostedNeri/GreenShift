@@ -1,6 +1,8 @@
 <?php
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
 session_start();
-include '../../private/connection.php';
+include '../Private/ConnectionGreenshift.php';
 
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     header("Location: ../index.php?page=login");
@@ -44,7 +46,7 @@ if (!$user) {
    (PLAIN TEXT PASSWORDS)
 =============================== */
 
-if ($password !== $user['password']) {
+if (!password_verify($password, $user['password'])) {
     $_SESSION['login_error'] = "Invalid email or password.";
     header("Location: ../index.php?page=login");
     exit;
@@ -82,7 +84,13 @@ if ($role === 'student' && $UserRoleid !== 3) {
 session_regenerate_id(true);
 
 $_SESSION['userid'] = $userid;
-$_SESSION['role']   = $role;
+$_SESSION['role']   = $UserRoleid;
 
-header("Location: ../index.php?page=dashboard");
+if ($UserRoleid === 2) {
+    header("Location: ../index.php?page=instructor/dashboard");
+} elseif ($UserRoleid === 3) {
+    header("Location: ../index.php?page=general/homepage");
+} else {
+    header("Location: ../index.php?page=login");
+}
 exit;

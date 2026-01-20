@@ -1,6 +1,8 @@
 <?php
 session_start();
 include '../Private/ConnectionGreenshift.php';
+include '../Private/ValidationFunctions.php';
+/** @var PDO $pdo */
 
 $firstname      = $_POST['FirstName'];
 $infix          = $_POST['Infix'];
@@ -17,13 +19,7 @@ $carmodel       = $_POST['CarModel'];
 // -----------------------------
 //  1. Check if email is used
 // -----------------------------
-$sql = 'SELECT Email FROM user WHERE Email = :Email';
-$statement = $pdo->prepare($sql);
-$statement->bindParam(":Email", $email);
-$statement->execute();
-$result = $statement->fetch(PDO::FETCH_ASSOC);
-
-if ($result) {
+if (isEmailTaken($pdo, $email)) {
     $_SESSION['Error'] = "This email is already in use.";
     header("Location: ../index.php?page=registerInstructor");
     exit;
@@ -33,7 +29,7 @@ if ($result) {
 // -----------------------------
 //  2. Check if passwords match
 // -----------------------------
-if ($password !== $confirmpassword) {
+if (!arePasswordsMatching($password, $confirmpassword)) {
     $_SESSION['Error'] = "Passwords do not match.";
     header("Location: ../index.php?page=registerInstructor");
     exit;
@@ -43,9 +39,7 @@ if ($password !== $confirmpassword) {
 // -----------------------------
 //  3. Check password strength
 // -----------------------------
-$passwordPattern = '/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/';
-
-if (!preg_match($passwordPattern, $password)) {
+if (!isPasswordStrong($password)) {
     $_SESSION['Error'] = "Password must contain at least one uppercase, one lowercase, a number and a special character.";
     header("Location: ../index.php?page=registerInstructor");
     exit;
@@ -102,5 +96,3 @@ $stmt2->execute();
 $_SESSION['Success'] = "Instructor successfully registered!";
 header("Location: ../index.php?page=homepage");
 exit;
-
-?>
