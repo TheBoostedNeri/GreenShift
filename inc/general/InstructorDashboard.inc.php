@@ -1,7 +1,7 @@
 <?php
 /**
  * Instructor Dashboard / Homepage
- * Location: inc/Instructor/dashboard.inc.php
+ * Location: inc/general/InstructorDashboard.inc.php
  */
 
 if (session_status() === PHP_SESSION_NONE) {
@@ -35,7 +35,7 @@ error_reporting(E_ALL);
 
 // Fetch Instructor Details (using the newly added columns)
 $user_id = $_SESSION['userid'];
-$sql = "SELECT * FROM User WHERE UserId = :user_id";
+$sql = "SELECT * FROM 'User' WHERE UserId = :user_id";
 $stmt = $pdo->prepare($sql);
 $stmt->bindParam(':user_id', $user_id, PDO::PARAM_INT);
 $stmt->execute();

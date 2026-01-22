@@ -66,7 +66,18 @@ $instructors = $stmtInstructors->fetchAll(PDO::FETCH_ASSOC);
                         <li><span class="fa-li"><i class="fa-solid fa-book"></i></span><?= htmlspecialchars($p['Lessons']) ?> Driving Lessons</li>
                         <li><span class="fa-li"><i class="fas fa-check-circle"></i></span><?= htmlspecialchars($p['Description'] ?? '') ?></li>
                     </ul>
-                    <a href="#" class="btn-primary">Choose <?= htmlspecialchars($p['Name']) ?></a>
+                    <?php if (isset($_SESSION['userid'])): ?>
+                        <a href="index.php?page=general/payment&package_id=<?= $p['PackId'] ?>" class="btn-primary">
+                            Choose <?= htmlspecialchars($p['Name']) ?>
+                        </a>
+                    <?php else: ?>
+                        <?php
+                        $_SESSION['redirect_after_login'] = "index.php?page=general/payment&package_id=" . $p['PackId'];
+                        ?>
+                        <a href="index.php?page=login" class="btn-primary">
+                            Choose <?= htmlspecialchars($p['Name']) ?>
+                        </a>
+                    <?php endif; ?>
                 </div>
             <?php endforeach; ?>
 

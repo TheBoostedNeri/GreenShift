@@ -6,10 +6,8 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-// ✅ default page WITHOUT slash
-$page = $_GET['page'] ?? 'homepage';
+$page = $_GET['page'] ?? 'general/homepage';
 
-// ✅ remove any leading slashes (safety)
 $page = ltrim($page, '/');
 
 // database connection
