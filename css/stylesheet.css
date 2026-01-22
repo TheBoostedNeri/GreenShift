@@ -1,50 +1,122 @@
 body {
+    margin: 0;
     min-height: 100vh;
+    background: linear-gradient(135deg, #6f97c4, #89b4e6);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.calendarPage {
+    min-height: calc(100vh - 70px); /* navbar space */
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #6f97c4;
 }
+
+
 
 .calendar {
     width: 380px;
-    height: auto;
-    display: flex;
-    flex-direction: column;
-    padding: 10px;
-    background: #fff;
-    border-radius: 10px;
-    box-shadow: 0 0 10px rgba(0,0,0,0.3);
+    padding: 16px;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    animation: popIn 0.4s ease;
 }
 
 .header {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    padding: 10px;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.monthYear {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #2c3e50;
+    text-align: center;
+    flex: 1;
 }
 
 .header button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
     border: none;
+    background: #f1f3f6;
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
-    background: #fff;
+    font-size: 20px;
     cursor: pointer;
-    width: 40px;
-    height: 40px;
-    box-shadow: 0 0 4px rgba(0,0,0,0.2);
+    transition: background 0.2s, transform 0.1s;
 }
+
+.header button:hover {
+    background: #e2e6ec;
+    transform: scale(1.05);
+}
+
 
 .days {
     display: grid;
-    grid-template-columns: repeat(7,1fr);
+    grid-template-columns: repeat(7, 1fr);
+    margin-bottom: 6px;
 }
 
 .day {
     text-align: center;
-    padding: 5px;
-    color: #999fa6;
-    font-weight: 500;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #8a94a6;
+    padding: 6px 0;
+}
+
+
+.dates {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+}
+
+.date {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 42px;
+    font-weight: 600;
+    border-radius: 50%;
+    cursor: pointer;
+    color: #2c3e50;
+    transition: background 0.2s, color 0.2s, transform 0.1s;
+}
+
+.date:hover {
+    background: #ff5869;
+    color: #fff;
+    transform: scale(1.05);
+}
+
+
+.date.active {
+    background: #ff5869;
+    color: #fff;
+}
+
+
+.date.inactive {
+    color: #c4c9d4;
+}
+
+.date.inactive:hover {
+    background: #f1f1f1;
+    color: #999;
+}
+
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
 }
