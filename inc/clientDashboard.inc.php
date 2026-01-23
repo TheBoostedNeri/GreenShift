@@ -32,10 +32,11 @@ if (!$user) {
 // fetch package
 $packageQuery = "
     SELECT 
-        lp.name,
-        lp.Lessons
+        lp.Name,
+        u.RemainingLessons,
+        u.PackageApproved
     FROM `user` u
-    JOIN LessonPackages lp ON lp.Packid = u.LessonPacket
+    JOIN LessonPackages lp ON lp.PackId = u.LessonPacket
     WHERE u.UserId = :userid
     LIMIT 1
 ";
@@ -43,6 +44,12 @@ $packageQuery = "
 $packageStmt = $pdo->prepare($packageQuery);
 $packageStmt->execute(['userid' => $userid]);
 $package = $packageStmt->fetch(PDO::FETCH_ASSOC);
+
+$canChooseInstructor = false;
+
+if ($package && $package['PackageApproved'] == 1 && $package['RemainingLessons'] > 0) {
+    $canChooseInstructor = true;
+}
 ?>
 <div class="dashboard-container">
     <h2>Logged in user</h2>
@@ -57,17 +64,41 @@ $package = $packageStmt->fetch(PDO::FETCH_ASSOC);
 
 <p><strong>Email:</strong> <?= ($user['Email']) ?></p>
 
-<p><strong>Role (selected at login):</strong> <?= ($_SESSION['role']) ?></p>
-
 <hr>
 
 <h3>Your Package</h3>
 
 <?php if ($package): ?>
-    <p><strong>Package:</strong> <?= htmlspecialchars($package['name']) ?></p>
-    <p><strong>Lessons:</strong> <?= htmlspecialchars($package['Lessons']) ?></p>
+
+    <?php if ($package['PackageApproved'] == 1): ?>
+        <p>
+            <strong>Package:</strong> <?= htmlspecialchars($package['Name']) ?>
+            <span class="status approved">✔ Approved</span>
+        </p>
+    <?php else: ?>
+        <p>
+            <strong>Package:</strong> <?= htmlspecialchars($package['Name']) ?>
+            <span class="status pending">⏳ Waiting approval</span>
+        </p>
+    <?php endif; ?>
+
+    <p><strong>Lessons:</strong> <?= htmlspecialchars($package['RemainingLessons']) ?></p>
+
 <?php else: ?>
     <p class="no-package">You do not have a package yet.</p>
+<?php endif; ?>
+
+<?php if ($canChooseInstructor): ?>
+
+    <hr>
+    <h3>Choose Your Driving Instructor</h3>
+
+    <a href="index.php?page=chooseInstructor" class="btn-primary">
+        View & Choose Driving Instructor
+    </a>
+
+<?php elseif ($package): ?>
+    <p class="no-package">You must have an approved package to choose an instructor.</p>
 <?php endif; ?>
 </div>
 
@@ -106,4 +137,18 @@ $package = $packageStmt->fetch(PDO::FETCH_ASSOC);
         color: #777;
         font-style: italic;
         }
+
+.status {
+    margin-left: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.status.approved {
+    color: #2e7d32;
+}
+
+.status.pending {
+    color: #c77700;
+}
 </style>

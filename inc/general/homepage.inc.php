@@ -25,6 +25,18 @@ if (!empty($packages)) {
 $stmtInstructors = $pdo->prepare("SELECT * FROM User WHERE UserRoleId = 2");
 $stmtInstructors->execute();
 $instructors = $stmtInstructors->fetchAll(PDO::FETCH_ASSOC);
+
+// Fetch user's package approval status
+$packageStatus = null;
+if (isset($_SESSION['userid'])) {
+    $stmtStatus = $pdo->prepare("
+        SELECT PackageApproved
+        FROM User
+        WHERE UserId = :id
+    ");
+    $stmtStatus->execute([':id' => $_SESSION['userid']]);
+    $packageStatus = $stmtStatus->fetchColumn();
+}
 ?>
 <html lang="en">
 <head>
@@ -38,6 +50,17 @@ $instructors = $stmtInstructors->fetchAll(PDO::FETCH_ASSOC);
     <div class="container">
         <h1>Drive Into the Future</h1>
         <p>Join the first driving school in the Netherlands. Sustainable, modern, and ready for you.</p>
+        <?php if (isset($_SESSION['userid']) && $packageStatus !== null): ?>
+            <?php if ($packageStatus == 1): ?>
+                <div class="package-notification approved">
+                    ✔ Your package is approved
+                </div>
+            <?php else: ?>
+                <div class="package-notification pending">
+                    ⏳ Your package is awaiting approval
+                </div>
+            <?php endif; ?>
+        <?php endif; ?>
         <a href="#packages" class="btn-primary">View Packages</a>
     </div>
 </section>
@@ -125,4 +148,24 @@ $instructors = $stmtInstructors->fetchAll(PDO::FETCH_ASSOC);
 </footer>
 
 </body>
+<style>
+.package-notification {
+    margin-top: 15px;
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.package-notification.approved {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.package-notification.pending {
+    background: #fff3e0;
+    color: #c77700;
+}
+</style>
 </html>

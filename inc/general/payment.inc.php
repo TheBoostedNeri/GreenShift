@@ -35,23 +35,24 @@ if (!$package) {
 ?>
 
 <div class="payment-page">
-    <div class="payment-card">
-        <h2 class="payment-title">Payment Confirmation</h2>
-
-        <h3><?= htmlspecialchars($package['Name']) ?></h3>
-        <p><strong>Lessons:</strong> <?= htmlspecialchars($package['Lessons']) ?></p>
-        <p><strong>Price:</strong> €<?= htmlspecialchars($package['Price']) ?></p>
-        <p><?= htmlspecialchars($package['Description']) ?></p>
-
+        <form method="post" action="php/processPayment.php">
             <input type="hidden" name="package_id" value="<?= (int)$packageId ?>">
+
+            <h2 class="payment-title">Payment Confirmation</h2>
+
+            <h3><?= htmlspecialchars($package['Name']) ?></h3>
+            <p><strong>Lessons:</strong> <?= htmlspecialchars($package['Lessons']) ?></p>
+            <p><strong>Price:</strong> €<?= htmlspecialchars($package['Price']) ?></p>
+            <p><?= htmlspecialchars($package['Description']) ?></p>
+
             <button type="submit" class="btn-primary">
                 Confirm & Pay
-            </button
+            </button>
 
-        <div class="payment-cancel">
-            <a href="index.php?page=general/homepage#packages">Cancel</a>
-        </div>
-    </div>
+            <div class="payment-cancel">
+                <a href="index.php?page=general/homepage#packages">Cancel</a>
+            </div>
+        </form>
 </div>
 
 <style>
