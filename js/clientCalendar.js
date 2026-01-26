@@ -45,6 +45,8 @@ document.addEventListener('DOMContentLoaded', () => {
         datesElement.innerHTML = datesHTML;
     };
 
+
+
     prevButton.addEventListener('click', () => {
         currentDate.setMonth(currentDate.getMonth() - 1);
         updateCalendar();
@@ -56,4 +58,53 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     updateCalendar();
+
+    let activeLessonId = null;
+let activeLessonDate = null;
+
+function openLessonModal(lessonId, lessonDate) {
+    activeLessonId = lessonId;
+    activeLessonDate = lessonDate;
+
+    document.getElementById("LessonModal").style.display = "flex";
+    document.getElementById("lessonTitle").textContent =
+        "Lesson on " + new Date(lessonDate).toLocaleString();
+
+    const hoursDiff =
+        (new Date(lessonDate) - new Date()) / 36e5;
+
+    const cancelBtn = document.getElementById("cancelLessonBtn");
+    const changeBtn = document.getElementById("changeLessonBtn");
+
+    if (hoursDiff < 24) {
+        cancelBtn.disabled = true;
+        changeBtn.disabled = true;
+        document.getElementById("lessonFeedback").textContent =
+            "This lesson can no longer be changed or cancelled (less than 24 hours).";
+    } else {
+        cancelBtn.disabled = false;
+        changeBtn.disabled = false;
+        document.getElementById("lessonFeedback").textContent = "";
+    }
+
+    cancelBtn.onclick = cancelLesson;
+}
+
+function cancelLesson() {
+    fetch("./php/lessonActions.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: `action=cancel&lessonId=${activeLessonId}`
+    })
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("lessonFeedback").textContent = data.message;
+        if (data.success) setTimeout(() => location.reload(), 1500);
+    });
+}
+
+function closeLessonModal() {
+    document.getElementById("LessonModal").style.display = "none";
+}
+
 });
