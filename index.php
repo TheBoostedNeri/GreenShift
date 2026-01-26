@@ -1,14 +1,22 @@
 <?php
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
+
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
-$page = $_GET['page'] ?? 'general/homepage';
 
+// ✅ default page WITHOUT slash
+$page = $_GET['page'] ?? 'homepage';
+
+// ✅ remove any leading slashes (safety)
+$page = ltrim($page, '/');
+
+// database connection
 include __DIR__ . '/Private/ConnectionGreenshift.php';
 ?>
-
-<html lang="nl">
 <!DOCTYPE html>
+<html lang="nl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -19,8 +27,16 @@ include __DIR__ . '/Private/ConnectionGreenshift.php';
 <body>
 
 <?php
-include 'inc/navbar/navbar.inc.php';
-include 'inc/general/' . htmlspecialchars($page) . '.inc.php';
+include __DIR__ . '/inc/navbar.inc.php';
+
+$file = __DIR__ . '/inc/' . $page . '.inc.php';
+
+if (!file_exists($file)) {
+    die('Page not found');
+}
+
+include $file;
 ?>
+
 </body>
 </html>

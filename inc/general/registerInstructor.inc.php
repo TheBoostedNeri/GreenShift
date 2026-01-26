@@ -1,5 +1,5 @@
 <div class="inputField">
-    <form action="php/registerInstructor.php" method="post">
+    <form action="../../php/registerinstructor.php" method="post">
         <div class="inputBox">
             <div class="input">
                 <label for="FirstName"></label>
@@ -63,5 +63,5 @@
         </div>
         <button type="submit" class="btn">Register</button>
     </form>
-    <a class="navLink" href="index.php?page=registerClient">Register as Client</a>
+    <a class="navLink" href="?page=general/registerClient">Register as Client</a>
 </div>
