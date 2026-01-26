@@ -5,6 +5,18 @@ if (!isset($_SESSION['userid'])) {
     exit;
 }
 
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['cancel_instructor'])) {
+    $stmtCancel = $pdo->prepare("
+        DELETE FROM students
+        WHERE StudentUserId = :userid
+        AND InstructorApproved = 0
+    ");
+    $stmtCancel->execute(['userid' => $_SESSION['userid']]);
+
+    header('Location: index.php?page=clientDashboard');
+    exit;
+}
+
 $userid = $_SESSION['userid'];
 
 $query = "
@@ -50,9 +62,26 @@ $canChooseInstructor = false;
 if ($package && $package['PackageApproved'] == 1 && $package['RemainingLessons'] > 0) {
     $canChooseInstructor = true;
 }
+
+$instructor = null;
+
+$stmt = $pdo->prepare("
+    SELECT 
+        u.FirstName,
+        u.Infix,
+        u.LastName,
+        s.InstructorApproved
+    FROM students s
+    JOIN `User` u ON u.UserId = s.StudentsInstructorId
+    WHERE s.StudentUserId = :userid
+    ORDER BY s.StudentId DESC
+    LIMIT 1
+");
+$stmt->execute(['userid' => $userid]);
+$instructor = $stmt->fetch(PDO::FETCH_ASSOC);
 ?>
 <div class="dashboard-container">
-    <h2>Logged in user</h2>
+    <h2>Welcome, <?= ($user['FirstName']) ?></h2>
 
 <p><strong>User ID:</strong> <?= ($user['UserId']) ?></p>
 
@@ -88,7 +117,39 @@ if ($package && $package['PackageApproved'] == 1 && $package['RemainingLessons']
     <p class="no-package">You do not have a package yet.</p>
 <?php endif; ?>
 
-<?php if ($canChooseInstructor): ?>
+<?php if ($instructor): ?>
+    <hr>
+    <h3>Your Driving Instructor</h3>
+
+    <p>
+        <strong>Name:</strong>
+        <?= htmlspecialchars($instructor['FirstName']) ?>
+        <?= htmlspecialchars($instructor['Infix'] ?? '') ?>
+        <?= htmlspecialchars($instructor['LastName']) ?>
+    </p>
+
+    <?php if ($instructor['InstructorApproved'] == 1): ?>
+        <p class="status approved">✔ Instructor approved you</p>
+
+    <?php elseif ($instructor['InstructorApproved'] == -1): ?>
+        <p class="status pending">❌ Instructor rejected your request</p>
+        <p class="no-package">Please choose another instructor.</p>
+
+    <?php else: ?>
+        <p class="status pending">⏳ Waiting for instructor approval</p>
+    <?php endif; ?>
+    <p class="status approved">✔ You have chosen an instructor</p>
+    <?php if ($instructor['InstructorApproved'] == 0): ?>
+        <form method="post" style="margin-top: 10px;">
+            <button type="submit" name="cancel_instructor" class="btn-secondary">
+                Cancel instructor request
+            </button>
+        </form>
+    <?php endif; ?>
+
+<?php endif; ?>
+
+<?php if ($canChooseInstructor && (!$instructor || $instructor['InstructorApproved'] == -1)): ?>
 
     <hr>
     <h3>Choose Your Driving Instructor</h3>
@@ -138,17 +199,17 @@ if ($package && $package['PackageApproved'] == 1 && $package['RemainingLessons']
         font-style: italic;
         }
 
-.status {
-    margin-left: 8px;
-    font-size: 14px;
-    font-weight: 600;
-}
+        .status {
+            margin-left: 8px;
+            font-size: 14px;
+            font-weight: 600;
+        }
 
-.status.approved {
-    color: #2e7d32;
-}
+        .status.approved {
+            color: #2e7d32;
+        }
 
-.status.pending {
-    color: #c77700;
-}
+        .status.pending {
+            color: #c77700;
+        }
 </style>

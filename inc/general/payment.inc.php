@@ -9,14 +9,33 @@ if (!isset($_SESSION['userid'])) {
     exit;
 }
 
-// 🔎 Validate package_id
-$packageId = $_GET['package_id'] ?? null;
-if (!$packageId || !is_numeric($packageId)) {
-    die('Invalid package selection');
-}
-
-// DB connection
 require_once __DIR__ . '/../../Private/ConnectionGreenshift.php';
+
+$stmtRole = $pdo->prepare("
+    SELECT UserRoleId
+    FROM `User`
+    WHERE UserId = :id
+");
+$stmtRole->execute(['id' => $_SESSION['userid']]);
+$roleId = $stmtRole->fetchColumn();
+
+// Block instructors (role_id = 2)
+if ($roleId != 3) {
+    $showNavbar = true;
+    include __DIR__ . '/../navbar.inc.php';
+
+    echo '
+        <div class="payment-page">
+            <div class="payment-card">
+                <h2>Access denied</h2>
+                <p>This page is only available for students.</p>
+                <p>Instructors cannot purchase lesson packages.</p>
+                <a href="index.php?page=general/homepage" class="btn-primary">Go back to homepage</a>
+            </div>
+        </div>
+    ';
+    exit;
+}
 
 // Fetch package
 $stmt = $pdo->prepare("
@@ -24,6 +43,10 @@ $stmt = $pdo->prepare("
     FROM LessonPackages
     WHERE PackId = :id AND Active = 1
 ");
+$packageId = $_GET['package_id'] ?? null;
+if (!$packageId || !is_numeric($packageId)) {
+    die('Invalid package selection');
+}
 $stmt->bindParam(':id', $packageId, PDO::PARAM_INT);
 $stmt->execute();
 

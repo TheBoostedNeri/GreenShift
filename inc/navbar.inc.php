@@ -84,7 +84,7 @@ if (session_status() === PHP_SESSION_NONE) {
         <a href="?page=general/homepage">Home</a>
         <a href="?page=general/homepage#packages">Packages</a>
 <?php if (isset($_SESSION['userid'], $_SESSION['role']) && $_SESSION['role'] === 2): ?>
-    <a href="?page=dashboard/student">Dashboard</a>
+    <a href="?page=general/InstructorDashboard">Instructor Dashboard</a>
 
 <?php elseif (isset($_SESSION['userid'], $_SESSION['role']) && $_SESSION['role'] === 3): ?>
     <a href="?page=clientDashboard">Dashboard</a>

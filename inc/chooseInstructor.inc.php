@@ -27,12 +27,19 @@ if (!$user || $user['PackageApproved'] != 1 || $user['RemainingLessons'] <= 0) {
 
 // Check if instructor already chosen
 $stmt = $pdo->prepare("
-    SELECT StudentsInstructorId
+    SELECT StudentsInstructorId, InstructorApproved
     FROM students
     WHERE StudentUserId = :id
+    ORDER BY StudentId DESC
+    LIMIT 1
 ");
 $stmt->execute([':id' => $userId]);
-$existingInstructor = $stmt->fetchColumn();
+$existingInstructor = $stmt->fetch(PDO::FETCH_ASSOC);
+
+$lastRejectedInstructorId = null;
+if ($existingInstructor && $existingInstructor['InstructorApproved'] == -1) {
+    $lastRejectedInstructorId = $existingInstructor['StudentsInstructorId'];
+}
 
 // Fetch instructors
 $instructors = $pdo->query("
@@ -52,7 +59,7 @@ $instructors = $pdo->query("
 <div class="dashboard-container">
     <h2>Choose Your Driving Instructor</h2>
 
-    <?php if ($existingInstructor): ?>
+    <?php if ($existingInstructor && in_array($existingInstructor['InstructorApproved'], [0, 1], false)): ?>
         <p class="no-package">You have already chosen an instructor.</p>
         <a href="index.php?page=clientDashboard" class="btn-primary">Back to Dashboard</a>
 
@@ -60,7 +67,7 @@ $instructors = $pdo->query("
 
         <div class="instructor-grid">
             <?php foreach ($instructors as $instr): ?>
-                <div class="instructor-card">
+                <div class="instructor-card <?= ($lastRejectedInstructorId == $instr['UserId']) ? 'rejected-card' : '' ?>">
                     <div class="instructor-header">
                         <div class="instructor-avatar">
                             <?= strtoupper(substr($instr['FirstName'], 0, 1) . substr($instr['LastName'], 0, 1)) ?>
@@ -72,7 +79,14 @@ $instructors = $pdo->query("
                     <p><strong>Phone Number:</strong> <?= htmlspecialchars($instr['PhoneNumber'] ?: 'N/A') ?></p>
                     <p><strong>Address:</strong> <?= htmlspecialchars($instr['Address'] ?: 'N/A') ?></p>
 
-                    <form method="post" action="index.php?page=student/assignInstructor">
+                    <?php if ($lastRejectedInstructorId == $instr['UserId']): ?>
+                        <p class="rejected-warning">
+                            ⚠ You were previously rejected by this instructor.
+                            You may request again if you wish.
+                        </p>
+                    <?php endif; ?>
+
+                    <form method="post" action="php/assignInstructor.php">
                         <input type="hidden" name="instructor_id" value="<?= $instr['UserId'] ?>">
                         <button type="submit" class="btn-primary">
                             Choose Instructor
@@ -169,5 +183,19 @@ $instructors = $pdo->query("
     .btn-secondary {
         display: inline-block;
         margin-top: 30px;
+    }
+
+    /* Rejected instructor warning */
+    .rejected-card {
+        border: 2px solid #c77700;
+    }
+
+    .rejected-warning {
+        background: #fff3e0;
+        color: #8a4f00;
+        padding: 8px 10px;
+        border-radius: 6px;
+        font-size: 14px;
+        margin: 10px 0;
     }
 </style>

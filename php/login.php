@@ -87,7 +87,7 @@ $_SESSION['userid'] = $userid;
 $_SESSION['role']   = $UserRoleid;
 
 if ($UserRoleid === 2) {
-    header("Location: ../index.php?page=instructor/dashboard");
+    header("Location: ../index.php?page=general/instructorDashboard");
 } elseif ($UserRoleid === 3) {
     header("Location: ../index.php?page=clientDashboard");
 } else {

@@ -50,17 +50,7 @@ if (isset($_SESSION['userid'])) {
     <div class="container">
         <h1>Drive Into the Future</h1>
         <p>Join the first driving school in the Netherlands. Sustainable, modern, and ready for you.</p>
-        <?php if (isset($_SESSION['userid']) && $packageStatus !== null): ?>
-            <?php if ($packageStatus == 1): ?>
-                <div class="package-notification approved">
-                    ✔ Your package is approved
-                </div>
-            <?php else: ?>
-                <div class="package-notification pending">
-                    ⏳ Your package is awaiting approval
-                </div>
-            <?php endif; ?>
-        <?php endif; ?>
+
         <a href="#packages" class="btn-primary">View Packages</a>
     </div>
 </section>
