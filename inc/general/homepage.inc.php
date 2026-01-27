@@ -21,10 +21,31 @@ if (!empty($packages)) {
     }
 }
 
-// Fetch instructors
-$stmtInstructors = $pdo->prepare("SELECT * FROM User WHERE UserRoleId = 2");
+// Fetch instructors (only approved instructors)
+$stmtInstructors = $pdo->prepare("
+    SELECT 
+        u.*
+    FROM User u
+    INNER JOIN DrivingInstructors di
+        ON di.InstructorUserId = u.UserId
+    WHERE 
+        u.UserRoleId = 2
+        AND di.IsApproved = 1
+");
 $stmtInstructors->execute();
 $instructors = $stmtInstructors->fetchAll(PDO::FETCH_ASSOC);
+
+// Fetch user's package approval status
+$packageStatus = null;
+if (isset($_SESSION['userid'])) {
+    $stmtStatus = $pdo->prepare("
+        SELECT PackageApproved
+        FROM User
+        WHERE UserId = :id
+    ");
+    $stmtStatus->execute([':id' => $_SESSION['userid']]);
+    $packageStatus = $stmtStatus->fetchColumn();
+}
 ?>
 <html lang="en">
 <head>
@@ -38,6 +59,7 @@ $instructors = $stmtInstructors->fetchAll(PDO::FETCH_ASSOC);
     <div class="container">
         <h1>Drive Into the Future</h1>
         <p>Join the first driving school in the Netherlands. Sustainable, modern, and ready for you.</p>
+
         <a href="#packages" class="btn-primary">View Packages</a>
     </div>
 </section>
@@ -66,7 +88,18 @@ $instructors = $stmtInstructors->fetchAll(PDO::FETCH_ASSOC);
                         <li><span class="fa-li"><i class="fa-solid fa-book"></i></span><?= htmlspecialchars($p['Lessons']) ?> Driving Lessons</li>
                         <li><span class="fa-li"><i class="fas fa-check-circle"></i></span><?= htmlspecialchars($p['Description'] ?? '') ?></li>
                     </ul>
-                    <a href="#" class="btn-primary">Choose <?= htmlspecialchars($p['Name']) ?></a>
+                    <?php if (isset($_SESSION['userid'])): ?>
+                        <a href="index.php?page=general/payment&package_id=<?= $p['PackId'] ?>" class="btn-primary">
+                            Choose <?= htmlspecialchars($p['Name']) ?>
+                        </a>
+                    <?php else: ?>
+                        <?php
+                        $_SESSION['redirect_after_login'] = "index.php?page=general/payment&package_id=" . $p['PackId'];
+                        ?>
+                        <a href="index.php?page=login" class="btn-primary">
+                            Choose <?= htmlspecialchars($p['Name']) ?>
+                        </a>
+                    <?php endif; ?>
                 </div>
             <?php endforeach; ?>
 
@@ -114,4 +147,24 @@ $instructors = $stmtInstructors->fetchAll(PDO::FETCH_ASSOC);
 </footer>
 
 </body>
+<style>
+.package-notification {
+    margin-top: 15px;
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.package-notification.approved {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.package-notification.pending {
+    background: #fff3e0;
+    color: #c77700;
+}
+</style>
 </html>

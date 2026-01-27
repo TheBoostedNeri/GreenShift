@@ -86,10 +86,15 @@ session_regenerate_id(true);
 $_SESSION['userid'] = $userid;
 $_SESSION['role']   = $UserRoleid;
 
-if ($UserRoleid === 2) {
-    header("Location: ../index.php?page=instructor/dashboard");
+if ($UserRoleid === 1) {
+    // Admin
+    header("Location: ../index.php?page=admin/instructorManage");
+} elseif ($UserRoleid === 2) {
+    // Instructor
+    header("Location: ../index.php?page=general/instructorDashboard");
 } elseif ($UserRoleid === 3) {
-    header("Location: ../index.php?page=general/homepage");
+    // Student
+    header("Location: ../index.php?page=clientDashboard");
 } else {
     header("Location: ../index.php?page=login");
 }

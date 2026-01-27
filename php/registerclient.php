@@ -3,7 +3,8 @@ error_reporting(E_ALL);
 ini_set('display_errors', 1);
 session_start();
 
-include '../Private/ConnectionGreenshift.php';
+require '../Private/ConnectionGreenshift.php';
+/** @var PDO $pdo */
 
 $firstname = $_POST['FirstName'] ?? '';
 $infix = $_POST['Infix'] ?? '';
@@ -45,8 +46,8 @@ $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
 
 // Insert user
 $sql = 'INSERT INTO `user`
-        (FirstName, Infix, LastName, Email, Password, UserRoleId)
-        VALUES (:FirstName, :Infix, :LastName, :Email, :Password, :RoleId)';
+        (FirstName, Infix, LastName, Email, Password, UserRoleId, PackageApproved)
+        VALUES (:FirstName, :Infix, :LastName, :Email, :Password, :RoleId, NULL)';
 
 $stmt = $pdo->prepare($sql);
 $stmt->bindParam(':FirstName', $firstname);

@@ -1,5 +1,5 @@
 <div class="inputField">
-    <form action="../../php/registerinstructor.php" method="post">
+    <form action="php/registerinstructor.php" method="post">
         <div class="inputBox">
             <div class="input">
                 <label for="FirstName"></label>
@@ -40,7 +40,7 @@
             <div class="input">
                 <label for="PhoneNumber"></label>
                 <br>
-                <input type="number" id="PhoneNumber" name="PhoneNumber" placeholder="Phone number" required min="1" max="10">
+                <input type="tel" id="PhoneNumber" name="PhoneNumber" placeholder="Phone number" required pattern="[0-9]{10}" maxlength="10">
             </div>
             <br>
             <div class="input">
