@@ -34,6 +34,16 @@ $stmt = $pdo->prepare($sql);
 $stmt->bindParam(':user_id', $user_id, PDO::PARAM_INT);
 $stmt->execute();
 $instructor_data = $stmt->fetch();
+
+/* Fetch instructor approval status */
+$stmtApproval = $pdo->prepare("
+    SELECT IsApproved
+    FROM DrivingInstructors
+    WHERE InstructorUserId = :id
+");
+$stmtApproval->execute(['id' => $user_id]);
+$instructorApproval = $stmtApproval->fetchColumn();
+
 if (!$instructor_data) {
     die('Instructor not found');
 }
@@ -117,6 +127,18 @@ $pendingStudents = $stmt->fetchAll(PDO::FETCH_ASSOC);
             <p><strong>Email:</strong> <?php echo htmlspecialchars($instructor_data['Email']); ?></p>
             <p><strong>Phone:</strong> <?php echo htmlspecialchars($instructor_data['PhoneNumber'] ?? 'Not set'); ?></p>
             <p><strong>Address:</strong> <?php echo htmlspecialchars($instructor_data['Address'] ?? 'Not set'); ?></p>
+            <p>
+                <strong>Approval status:</strong>
+                <?php
+                    if ($instructorApproval == 1) {
+                        echo '<span style="color: green;">Approved</span>';
+                    } elseif ($instructorApproval == -1) {
+                        echo '<span style="color: red;">Rejected</span>';
+                    } else {
+                        echo '<span style="color: orange;">Pending approval</span>';
+                    }
+                ?>
+            </p>
         </div>
 
         <div class="card">
@@ -133,14 +155,14 @@ $pendingStudents = $stmt->fetchAll(PDO::FETCH_ASSOC);
         <h3>Pending Student Requests</h3>
 
         <?php foreach ($pendingStudents as $student): ?>
-            <div style="margin-bottom: 10px;">
-                <strong>
+            <div class="student-request">
+                <strong class="student-name">
                     <?= htmlspecialchars($student['FirstName']) ?>
                     <?= htmlspecialchars($student['Infix'] ?? '') ?>
                     <?= htmlspecialchars($student['LastName']) ?>
                 </strong>
 
-                <form method="post" style="display:inline;">
+                <form method="post" class="student-actions">
                     <input type="hidden" name="student_id" value="<?= $student['UserId'] ?>">
                     <button type="submit" name="action" value="approve" class="btn-primary">
                         Approve
@@ -161,11 +183,26 @@ $pendingStudents = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     </div>
 
+<?php if ($instructorApproval == 1): ?>
     <div class="quick-actions">
         <h3>Quick Actions</h3>
         <a href="<?php echo $base_dir; ?>index.php?page=Instructor/availability" class="btn-primary">Manage Availability</a>
         <a href="#" class="btn-secondary">View Upcoming Lessons</a>
     </div>
+<?php endif; ?>
+
+<?php if ($instructorApproval != 1): ?>
+    <div class="card">
+        <h3>Instructor status</h3>
+        <p>
+            Your account is currently
+            <strong>
+                <?= $instructorApproval == -1 ? 'rejected' : 'pending approval' ?>
+            </strong>.
+            You cannot manage availability or lessons until approved by an admin.
+        </p>
+    </div>
+<?php endif; ?>
 <style>
 /* Instructor dashboard flash message */
 .flash-message {
@@ -218,5 +255,27 @@ $pendingStudents = $stmt->fetchAll(PDO::FETCH_ASSOC);
         opacity: 1;
         transform: translateY(0);
     }
+}
+
+/* Align student request name and buttons (safe for long names) */
+.student-request {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+.student-name {
+    flex: 1 1 auto;
+    min-width: 0;
+    word-break: break-word;
+}
+
+.student-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
 }
 </style>

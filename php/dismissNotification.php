@@ -47,6 +47,24 @@ switch ($type) {
         );
         break;
 
+    // Instructor approval/rejection: permanent dismissal via cookie (1 year)
+    case 'instructor_approval':
+        setcookie(
+            'dismiss_instructor_approval_notif',
+            '1',
+            time() + (365 * 24 * 60 * 60),
+            '/',
+            '',
+            false,
+            true
+        );
+        break;
+
+    // Admin instructor approval: session-based
+    case 'admin_instructor':
+        $_SESSION['dismiss_admin_instructor_notif'] = true;
+        break;
+
     default:
         http_response_code(400);
         exit;

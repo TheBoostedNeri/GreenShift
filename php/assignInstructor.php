@@ -39,7 +39,7 @@ if (
 
 // 🔎 Check if student already has an instructor
 $stmt = $pdo->prepare("
-    SELECT StudentId, InstructorApproved
+    SELECT StudentId, InstructorApproved, StudentsInstructorId
     FROM students
     WHERE StudentUserId = :id
     ORDER BY StudentId DESC
@@ -48,8 +48,11 @@ $stmt = $pdo->prepare("
 $stmt->execute(['id' => $studentUserId]);
 $existing = $stmt->fetch(PDO::FETCH_ASSOC);
 
-// Block only if pending (0) or approved (1)
-if ($existing && in_array($existing['InstructorApproved'], [0, 1], true)) {
+if (
+    $existing &&
+    $existing['StudentsInstructorId'] !== null &&
+    in_array($existing['InstructorApproved'], [0, 1], true)
+) {
     die('You already have an instructor request in progress.');
 }
 
@@ -80,12 +83,13 @@ if ($existing && $existing['InstructorApproved'] == -1) {
         'studentId'  => $existing['StudentId']
     ]);
 } else {
-    // First-time request
+    // First-time request → update existing row created at registration
     $stmt = $pdo->prepare("
-        INSERT INTO students
-            (StudentUserId, StudentsInstructorId, InstructorApproved)
-        VALUES
-            (:student, :instructor, 0)
+        UPDATE students
+        SET
+            StudentsInstructorId = :instructor,
+            InstructorApproved = 0
+        WHERE StudentUserId = :student
     ");
     $stmt->execute([
         'student'    => $studentUserId,

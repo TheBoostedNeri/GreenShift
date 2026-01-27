@@ -50,7 +50,7 @@ $stmt = $pdo->prepare("
     UPDATE User
     SET LessonPacket = :packet,
         RemainingLessons = :lessons,
-        PackageApproved = 1
+        PackageApproved = 0
     WHERE UserId = :user
 ");
 

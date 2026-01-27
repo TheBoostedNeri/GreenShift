@@ -58,10 +58,11 @@ if ($showNavbar) {
         right: 24px;
         z-index: 9999;
 
-        background: #ffffff;
+        background: rgba(255, 255, 255, 0.66);
         border-left: 6px solid #2e7d32;
         padding: 14px 16px 14px 14px;
         border-radius: 8px;
+        backdrop-filter: blur(25px);
 
         box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
         max-width: 300px;

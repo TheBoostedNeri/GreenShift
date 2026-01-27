@@ -52,14 +52,22 @@ $instructors = $pdo->query("
         u.PhoneNumber,
         u.Address
     FROM User u
-    WHERE u.UserRoleId = 2
+    INNER JOIN DrivingInstructors di
+        ON di.InstructorUserId = u.UserId
+    WHERE 
+        u.UserRoleId = 2
+        AND di.IsApproved = 1
 ")->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
 <div class="dashboard-container">
     <h2>Choose Your Driving Instructor</h2>
 
-    <?php if ($existingInstructor && in_array($existingInstructor['InstructorApproved'], [0, 1], false)): ?>
+    <?php if (
+        $existingInstructor &&
+        $existingInstructor['StudentsInstructorId'] !== null &&
+        in_array($existingInstructor['InstructorApproved'], [0, 1], true)
+    ): ?>
         <p class="no-package">You have already chosen an instructor.</p>
         <a href="index.php?page=clientDashboard" class="btn-primary">Back to Dashboard</a>
 

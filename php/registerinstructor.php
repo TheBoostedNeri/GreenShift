@@ -62,9 +62,9 @@ $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
 //  5. Insert into user table
 // -----------------------------
 $sqlUser = "INSERT INTO user 
-(UserId, FirstName, Infix, LastName, Email, Password, UserRoleId, PhoneNumber, Address, LicensePlate, CarModel)
+(UserId, FirstName, Infix, LastName, Email, Password, UserRoleId, PhoneNumber, Address, LicensePlate, CarModel, PackageApproved)
 VALUES 
-(NULL, :FirstName, :Infix, :LastName, :Email, :Password, :UserRoleId, :PhoneNumber, :Address, :LicensePlate, :CarModel)";
+(NULL, :FirstName, :Infix, :LastName, :Email, :Password, :UserRoleId, :PhoneNumber, :Address, :LicensePlate, :CarModel, NULL)";
 
 $stmt = $pdo->prepare($sqlUser);
 $stmt->bindParam(':FirstName', $firstname);
@@ -83,14 +83,25 @@ $stmt->execute();
 // -----------------------------
 //  6. Get newly created UserId
 // -----------------------------
+
 $lastUserId = $pdo->lastInsertId();
+
+/* -----------------------------
+   7. Insert into DrivingInstructors table
+----------------------------- */
+$sqlInstructor = "
+    INSERT INTO DrivingInstructors (InstructorUserId, IsApproved)
+    VALUES (:InstructorUserId, NULL)
+";
+
+$stmtInstructor = $pdo->prepare($sqlInstructor);
+$stmtInstructor->bindParam(':InstructorUserId', $lastUserId);
+$stmtInstructor->execute();
 
 
 // -----------------------------
 //  8. Success
 // -----------------------------
 $_SESSION['Success'] = "Instructor successfully registered!";
-header("Location: ../index.php?page=general/homepage");
+header("Location: ../index.php?page=general/registerInstructor");
 exit;
-
-?>

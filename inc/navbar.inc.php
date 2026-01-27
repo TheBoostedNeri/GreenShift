@@ -82,9 +82,15 @@ if (session_status() === PHP_SESSION_NONE) {
 <div id="navWrapper" class="nav-wrapper">
     <div class="side-navbar">
         <a href="?page=general/homepage">Home</a>
+<?php if (!isset($_SESSION['role']) || $_SESSION['role'] !== 1): ?>
         <a href="?page=general/homepage#packages">Packages</a>
+<?php endif; ?>
 <?php if (isset($_SESSION['userid'], $_SESSION['role']) && $_SESSION['role'] === 2): ?>
     <a href="?page=general/InstructorDashboard">Instructor Dashboard</a>
+
+<?php elseif (isset($_SESSION['userid'], $_SESSION['role']) && $_SESSION['role'] === 1): ?>
+    <a href="?page=admin/instructorManage">Ride Instructors</a>
+    <a href="?page=admin/PackageManage">Packages</a>
 
 <?php elseif (isset($_SESSION['userid'], $_SESSION['role']) && $_SESSION['role'] === 3): ?>
     <a href="?page=clientDashboard">Dashboard</a>

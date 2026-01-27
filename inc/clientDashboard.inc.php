@@ -7,7 +7,10 @@ if (!isset($_SESSION['userid'])) {
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['cancel_instructor'])) {
     $stmtCancel = $pdo->prepare("
-        DELETE FROM students
+        UPDATE students
+        SET 
+            StudentsInstructorId = NULL,
+            InstructorApproved = 0
         WHERE StudentUserId = :userid
         AND InstructorApproved = 0
     ");
@@ -104,6 +107,14 @@ $instructor = $stmt->fetch(PDO::FETCH_ASSOC);
             <strong>Package:</strong> <?= htmlspecialchars($package['Name']) ?>
             <span class="status approved">✔ Approved</span>
         </p>
+
+    <?php elseif ($package['PackageApproved'] == -1): ?>
+        <p>
+            <strong>Package:</strong> <?= htmlspecialchars($package['Name']) ?>
+            <span class="status pending">❌ Package rejected</span>
+        </p>
+        <p class="no-package">Please contact support or choose a different package.</p>
+
     <?php else: ?>
         <p>
             <strong>Package:</strong> <?= htmlspecialchars($package['Name']) ?>

@@ -69,7 +69,7 @@
             <i class="checkmark">✓</i>
         </div>
         <h1>Thank You!</h1>
-        <p>Your package was successfully booked<br/>Please be patient while our system approves your request.</p>
+        <p>Your package was successfully booked<br/>Please wait while our system approves your request.</p>
         <a href="?page=clientDashboard" class="home-button">Dashboard</a>
     </div>
 </section>

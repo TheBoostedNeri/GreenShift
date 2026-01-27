@@ -21,8 +21,17 @@ if (!empty($packages)) {
     }
 }
 
-// Fetch instructors
-$stmtInstructors = $pdo->prepare("SELECT * FROM User WHERE UserRoleId = 2");
+// Fetch instructors (only approved instructors)
+$stmtInstructors = $pdo->prepare("
+    SELECT 
+        u.*
+    FROM User u
+    INNER JOIN DrivingInstructors di
+        ON di.InstructorUserId = u.UserId
+    WHERE 
+        u.UserRoleId = 2
+        AND di.IsApproved = 1
+");
 $stmtInstructors->execute();
 $instructors = $stmtInstructors->fetchAll(PDO::FETCH_ASSOC);
 
