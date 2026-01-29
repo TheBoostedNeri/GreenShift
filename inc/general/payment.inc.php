@@ -3,7 +3,7 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-// 🔒 Must be logged in
+// Must be logged in
 if (!isset($_SESSION['userid'])) {
     header('Location: index.php?page=login');
     exit;
@@ -77,72 +77,3 @@ if (!$package) {
             </div>
         </form>
 </div>
-
-<style>
-    /* === PAYMENT PAGE === */
-    .payment-page {
-        min-height: 80vh;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        padding: 40px 20px;
-        font-family: Arial, sans-serif;
-    }
-
-    .payment-card {
-        max-width: 500px;
-        width: 100%;
-        background-color: #ffffff;
-        padding: 30px 35px;
-        border-radius: 12px;
-        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
-        text-align: center;
-    }
-
-    .payment-title {
-        margin-bottom: 25px;
-    }
-
-    .payment-card h3 {
-        margin-bottom: 15px;
-    }
-
-    .payment-card p {
-        margin: 8px 0;
-        font-size: 15px;
-    }
-
-    /* === PAYMENT BUTTON === */
-    .payment-card .btn-primary {
-        display: inline-block;
-        margin-top: 20px;
-        padding: 12px 22px;
-        background-color: #1f7a3a;
-        color: #ffffff;
-        border-radius: 6px;
-        text-decoration: none;
-        font-weight: bold;
-        border: none;
-        cursor: pointer;
-        transition: background-color 0.2s ease;
-    }
-
-    .payment-card .btn-primary:hover {
-        background-color: #16632f;
-    }
-
-    /* === CANCEL LINK === */
-    .payment-cancel {
-        margin-top: 20px;
-    }
-
-    .payment-cancel a {
-        color: #666;
-        text-decoration: none;
-        font-size: 14px;
-    }
-
-    .payment-cancel a:hover {
-        text-decoration: underline;
-    }
-</style>

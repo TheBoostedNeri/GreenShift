@@ -11,9 +11,7 @@ if (!isset($_SESSION['userid'], $_SESSION['role']) || $_SESSION['role'] !== 1) {
 
 require_once __DIR__ . '/../../Private/ConnectionGreenshift.php';
 
-/* ======================
-   HANDLE APPROVE / REJECT
-   ====================== */
+/* HANDLE APPROVE / REJECT */
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['user_id'], $_POST['action'])) {
     $userId = (int) $_POST['user_id'];
 
@@ -39,9 +37,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['user_id'], $_POST['ac
     exit;
 }
 
-/* ======================
-   FETCH ALL PACKAGE REQUESTS
-   ====================== */
+/* FETCH ALL PACKAGE REQUESTS */
 $stmt = $pdo->prepare("
     SELECT
         u.UserId,
@@ -125,22 +121,3 @@ $packageRequests = $stmt->fetchAll(PDO::FETCH_ASSOC);
         <?php endforeach; ?>
     <?php endif; ?>
 </div>
-<style>
-/* Center package approval layout */
-.student-request {
-    display: flex;
-    align-items: center;        /* vertical centering */
-    justify-content: space-between;
-    gap: 16px;
-}
-
-.student-name {
-    flex: 1;
-}
-
-.student-actions {
-    display: flex;
-    align-items: center;        /* center buttons vertically */
-    gap: 8px;
-}
-</style>

@@ -8,7 +8,7 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-// ❌ Not logged in
+// Not logged in
 if (!isset($_SESSION['userid']) && !isset($_SESSION['UserId'])) {
     header('Location: index.php?page=login');
     exit;
@@ -203,79 +203,3 @@ $pendingStudents = $stmt->fetchAll(PDO::FETCH_ASSOC);
         </p>
     </div>
 <?php endif; ?>
-<style>
-/* Instructor dashboard flash message */
-.flash-message {
-    margin: 18px 0 26px 0;
-    padding: 14px 18px;
-
-    border-radius: 8px;
-    font-weight: 600;
-    font-size: 15px;
-
-    display: flex;
-    align-items: center;
-    gap: 10px;
-
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
-    animation: fadeSlideIn 0.3s ease-out;
-}
-
-/* Success (approve) */
-.flash-message.success {
-    background: #e8f5e9;
-    color: #2e7d32;
-    border-left: 6px solid #2e7d32;
-}
-
-.flash-message.success::before {
-    content: "✔";
-    font-size: 18px;
-}
-
-/* Error (reject) */
-.flash-message.error {
-    background: #fdecea;
-    color: #c62828;
-    border-left: 6px solid #c62828;
-}
-
-.flash-message.error::before {
-    content: "✖";
-    font-size: 18px;
-}
-
-/* Subtle entrance animation */
-@keyframes fadeSlideIn {
-    from {
-        opacity: 0;
-        transform: translateY(-6px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* Align student request name and buttons (safe for long names) */
-.student-request {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 12px;
-    flex-wrap: wrap;
-}
-
-.student-name {
-    flex: 1 1 auto;
-    min-width: 0;
-    word-break: break-word;
-}
-
-.student-actions {
-    display: flex;
-    gap: 8px;
-    flex-shrink: 0;
-}
-</style>

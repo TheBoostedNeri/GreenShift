@@ -20,9 +20,7 @@ $stmtRole = $pdo->prepare("
 $stmtRole->execute(['id' => $_SESSION['userid']]);
 $roleId = $stmtRole->fetchColumn();
 
-/* ======================
-   INSTRUCTOR NOTIFICATION
-   ====================== */
+/* INSTRUCTOR NOTIFICATION */
 if ($roleId == 2) {
 
     // Pending student requests (existing logic)
@@ -48,9 +46,7 @@ if ($roleId == 2) {
     $instructorApprovalNotif = ($rawInstructorApproval === null) ? null : (int)$rawInstructorApproval;
 }
 
-/* ======================
-   ADMIN NOTIFICATIONS
-   ====================== */
+/* ADMIN NOTIFICATIONS */
 if ($roleId == 1) {
 
     // Pending instructor approvals
@@ -72,9 +68,7 @@ if ($roleId == 1) {
     $pendingPackageApprovals = (int) $stmtPendingPackages->fetchColumn();
 }
 
-/* ======================
-   STUDENT NOTIFICATIONS
-   ====================== */
+/* STUDENT NOTIFICATIONS */
 if ($roleId == 3) {
 
     // instructor approve / reject

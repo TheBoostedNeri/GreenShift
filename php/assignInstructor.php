@@ -3,7 +3,7 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-// 🔒 Must be logged in
+// Must be logged in
 if (!isset($_SESSION['userid'])) {
     header('Location: index.php?page=login');
     exit;
@@ -14,12 +14,12 @@ require_once __DIR__ . '/../Private/ConnectionGreenshift.php';
 $studentUserId = $_SESSION['userid'];
 $instructorId  = $_POST['instructor_id'] ?? null;
 
-// 🔎 Validate input
+// Validate input
 if (!$instructorId || !is_numeric($instructorId)) {
     die('Invalid instructor selection');
 }
 
-// 🔎 Verify user is a STUDENT with approved package
+// Verify user is a STUDENT with approved package
 $stmt = $pdo->prepare("
     SELECT UserRoleId, PackageApproved, RemainingLessons
     FROM `User`
@@ -37,7 +37,7 @@ if (
     die('You are not allowed to choose an instructor');
 }
 
-// 🔎 Check if student already has an instructor
+// Check if student already has an instructor
 $stmt = $pdo->prepare("
     SELECT StudentId, InstructorApproved, StudentsInstructorId
     FROM students
@@ -56,7 +56,7 @@ if (
     die('You already have an instructor request in progress.');
 }
 
-// 🔎 Verify instructor exists and is instructor
+// Verify instructor exists and is instructor
 $stmt = $pdo->prepare("
     SELECT UserId
     FROM `User`
@@ -69,7 +69,7 @@ if (!$validInstructor) {
     die('Invalid instructor');
 }
 
-// ✅ Assign instructor (pending approval)
+// Assign instructor (pending approval)
 if ($existing && $existing['InstructorApproved'] == -1) {
     // Re-request after rejection → reuse row
     $stmt = $pdo->prepare("
@@ -83,7 +83,7 @@ if ($existing && $existing['InstructorApproved'] == -1) {
         'studentId'  => $existing['StudentId']
     ]);
 } else {
-    // First-time request → update existing row created at registration
+    // First-time request then update existing row created at registration
     $stmt = $pdo->prepare("
         UPDATE students
         SET
@@ -97,6 +97,6 @@ if ($existing && $existing['InstructorApproved'] == -1) {
     ]);
 }
 
-// 🎉 Success → back to dashboard
+// Success redirects back to dashboard
 header('Location: ../index.php?page=clientDashboard');
 exit;

@@ -145,26 +145,5 @@ if (isset($_SESSION['userid'])) {
         <p>&copy; 2025 GreenShift. All Rights Reserved.</p>
     </div>
 </footer>
-
 </body>
-<style>
-.package-notification {
-    margin-top: 15px;
-    display: inline-block;
-    padding: 6px 14px;
-    border-radius: 20px;
-    font-size: 14px;
-    font-weight: 600;
-}
-
-.package-notification.approved {
-    background: #e8f5e9;
-    color: #2e7d32;
-}
-
-.package-notification.pending {
-    background: #fff3e0;
-    color: #c77700;
-}
-</style>
 </html>

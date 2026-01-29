@@ -3,7 +3,7 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-// 🔒 Must be logged in
+// Must be logged in
 if (!isset($_SESSION['userid'])) {
     header('Location: index.php?page=login');
     exit;
@@ -14,12 +14,12 @@ require_once __DIR__ . '/../Private/ConnectionGreenshift.php';
 $userId = $_SESSION['userid'];
 $packageId = $_POST['package_id'] ?? null;
 
-// 🔎 Validate input
+// Validate input
 if (!$packageId || !is_numeric($packageId)) {
     die('Invalid package');
 }
 
-// 🔐 Check if user already has an active package
+// Check if user already has an active package
 $stmt = $pdo->prepare("
     SELECT RemainingLessons, PackageApproved
     FROM User
@@ -32,7 +32,7 @@ if ($user && $user['PackageApproved'] == 1 && $user['RemainingLessons'] > 0) {
     die('You already have an active package');
 }
 
-// 📦 Fetch package data
+// Fetch package data
 $stmt = $pdo->prepare("
     SELECT Lessons
     FROM LessonPackages
@@ -45,7 +45,7 @@ if (!$package) {
     die('Package not found');
 }
 
-// 💳 SIMULATED PAYMENT (always successful)
+// SIMULATED PAYMENT
 $stmt = $pdo->prepare("
     UPDATE User
     SET LessonPacket = :packet,
@@ -60,6 +60,6 @@ $stmt->execute([
     ':user' => $userId
 ]);
 
-// ✅ Redirect after success
+// Redirect after success
 header('Location: ../index.php?page=general/orderConfirmed');
 exit;

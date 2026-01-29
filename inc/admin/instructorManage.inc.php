@@ -126,26 +126,3 @@ $pendingInstructors = $stmt->fetchAll(PDO::FETCH_ASSOC);
         <?php endforeach; ?>
     <?php endif; ?>
 </div>
-
-<style>
-    /* Reuse same layout logic as student approval */
-    .student-request {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 12px;
-        margin-bottom: 14px;
-        flex-wrap: wrap;
-    }
-
-    .student-name {
-        flex: 1;
-        min-width: 0;
-    }
-
-    .student-actions {
-        display: flex;
-        gap: 8px;
-        flex-shrink: 0;
-    }
-</style>

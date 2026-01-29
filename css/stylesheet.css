@@ -397,3 +397,544 @@ input[type="email"] {
         transform: translateY(0);
     }
 }
+
+/* Pinned instructor notification */
+.pinned-notification {
+    position: fixed;
+    top: 90px;
+    right: 24px;
+    z-index: 9999;
+
+    background: rgba(255, 255, 255, 0.66);
+    border-left: 6px solid #2e7d32;
+    padding: 14px 16px 14px 14px;
+    border-radius: 8px;
+    backdrop-filter: blur(25px);
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+    max-width: 300px;
+
+    font-size: 14px;
+    color: #2f4f3a;
+    animation: slideInNotif 0.35s ease-out;
+}
+
+/* Notification title */
+.pinned-notification strong {
+    color: #2e7d32;
+    font-size: 15px;
+}
+
+/* Link inside notification */
+.pinned-notification .notif-link {
+    display: inline-block;
+    margin-top: 6px;
+    color: #2e7d32;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.pinned-notification .notif-link:hover {
+    text-decoration: underline;
+}
+
+/* Close button */
+.notif-close {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    border: none;
+    background: none;
+    font-size: 18px;
+    cursor: pointer;
+    color: #777;
+}
+
+.notif-close:hover {
+    color: #000;
+}
+
+/* Slide-in animation */
+@keyframes slideInNotif {
+    from {
+        transform: translateX(20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Student notification variants */
+.pinned-notification.approved {
+    border-left-color: #2e7d32;
+}
+
+.pinned-notification.rejected {
+    border-left-color: #c62828;
+}
+
+/* Center package approval layout */
+.student-request {
+    display: flex;
+    align-items: center;        /* vertical centering */
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.student-name {
+    flex: 1;
+}
+
+.student-actions {
+    display: flex;
+    align-items: center;        /* center buttons vertically */
+    gap: 8px;
+}
+
+/* Instructor selection layout */
+.instructor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+/* Instructor card */
+.instructor-card {
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 6px 18px rgba(46, 125, 50, 0.12);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.instructor-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.instructor-avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: #2e7d32;
+    color: #ffffff;
+    font-size: 30px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-transform: uppercase;
+    flex-shrink: 0;
+}
+
+.instructor-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(46, 125, 50, 0.2);
+}
+
+/* Instructor name */
+.instructor-card h3 {
+    margin: 0;
+    color: #2e7d32;
+    font-size: 20px;
+}
+
+/* Instructor info */
+.instructor-card p {
+    margin: 6px 0;
+    color: #2f4f3a;
+    font-size: 15px;
+}
+
+/* Form inside card */
+.instructor-card form {
+    margin-top: 15px;
+}
+
+/* Dashboard container spacing (if not already styled) */
+.dashboard-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+/* Section title */
+.dashboard-container h2 {
+    color: #2e7d32;
+    margin-bottom: 20px;
+}
+
+/* Cancel button spacing */
+.btn-secondary {
+    display: inline-block;
+    margin-top: 30px;
+}
+
+/* Rejected instructor warning */
+.rejected-card {
+    border: 2px solid #c77700;
+}
+
+.rejected-warning {
+    background: #fff3e0;
+    color: #8a4f00;
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-size: 14px;
+    margin: 10px 0;
+}
+
+.package-notification {
+    margin-top: 15px;
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.package-notification.approved {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.package-notification.pending {
+    background: #fff3e0;
+    color: #c77700;
+}
+
+/* Instructor dashboard flash message */
+.flash-message {
+    margin: 18px 0 26px 0;
+    padding: 14px 18px;
+
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 15px;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    animation: fadeSlideIn 0.3s ease-out;
+}
+
+/* Success (approve) */
+.flash-message.success {
+    background: #e8f5e9;
+    color: #2e7d32;
+    border-left: 6px solid #2e7d32;
+}
+
+.flash-message.success::before {
+    content: "✔";
+    font-size: 18px;
+}
+
+/* Error (reject) */
+.flash-message.error {
+    background: #fdecea;
+    color: #c62828;
+    border-left: 6px solid #c62828;
+}
+
+.flash-message.error::before {
+    content: "✖";
+    font-size: 18px;
+}
+
+/* Subtle entrance animation */
+@keyframes fadeSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Align student request name and buttons (safe for long names) */
+.student-request {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+.student-name {
+    flex: 1 1 auto;
+    min-width: 0;
+    word-break: break-word;
+}
+
+.student-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.dashboard-container {
+    max-width: 600px;
+    margin: 60px auto;
+    padding: 25px 30px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    font-family: Arial, sans-serif;
+}
+
+.dashboard-container h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.dashboard-container h3 {
+    margin-top: 25px;
+}
+
+.dashboard-container p {
+    margin: 8px 0;
+    font-size: 15px;
+}
+
+.dashboard-container hr {
+    margin: 25px 0;
+    border: none;
+    border-top: 1px solid #ddd;
+}
+
+.no-package {
+    color: #777;
+    font-style: italic;
+}
+
+.status {
+    margin-left: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.status.approved {
+    color: #2e7d32;
+}
+
+.status.pending {
+    color: #c77700;
+}
+
+/* Reuse same layout logic as student approval */
+.student-request {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+}
+
+.student-name {
+    flex: 1;
+    min-width: 0;
+}
+
+.student-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+}
+
+/* Wrapper so handle moves with navbar */
+.nav-wrapper {
+    position: fixed;
+    top: 0;
+    left: -180px;
+    width: 200px; /* navbar + handle */
+    height: 100%;
+    display: flex;
+    transition: left 0.3s ease;
+    z-index: 1000;
+}
+
+/* Side navbar */
+.side-navbar {
+    width: 180px;
+    background-color: #333;
+    padding-top: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.side-navbar a {
+    padding: 15px 20px;
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+.side-navbar a:hover {
+    background: #0000ff;
+}
+
+/* Green handle (visible indicator) */
+.nav-handle {
+    width: 20px;
+    background-color: #00c853; /* green */
+    cursor: pointer;
+}
+
+.nav-handle::after {
+    content: "☰";
+    color: white;
+    font-size: 20px;
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* Page content spacing */
+.content-spacer {
+    padding: 20px;
+}
+
+/* === PAYMENT PAGE === */
+.payment-page {
+    min-height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    font-family: Arial, sans-serif;
+}
+
+.payment-card {
+    max-width: 500px;
+    width: 100%;
+    background-color: #ffffff;
+    padding: 30px 35px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    text-align: center;
+}
+
+.payment-title {
+    margin-bottom: 25px;
+}
+
+.payment-card h3 {
+    margin-bottom: 15px;
+}
+
+.payment-card p {
+    margin: 8px 0;
+    font-size: 15px;
+}
+
+/* === PAYMENT BUTTON === */
+.payment-card .btn-primary {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 22px;
+    background-color: #1f7a3a;
+    color: #ffffff;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.payment-card .btn-primary:hover {
+    background-color: #16632f;
+}
+
+/* === CANCEL LINK === */
+.payment-cancel {
+    margin-top: 20px;
+}
+
+.payment-cancel a {
+    color: #666;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.payment-cancel a:hover {
+    text-decoration: underline;
+}
+
+/* === ABOUT PAGE === */
+.about-page {
+    min-height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 60px 20px;
+    font-family: Arial, sans-serif;
+}
+
+.about-card {
+    max-width: 800px;
+    width: 100%;
+    background-color: #ffffff;
+    padding: 35px 40px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.about-card h1 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.about-intro {
+    text-align: center;
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.about-card h3 {
+    margin-top: 25px;
+    margin-bottom: 10px;
+}
+
+.about-card p {
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.about-card ul {
+    margin-left: 20px;
+}
+
+.about-card li {
+    margin: 6px 0;
+}
+
+.about-card hr {
+    margin: 25px 0;
+    border: none;
+    border-top: 1px solid #ddd;
+}
