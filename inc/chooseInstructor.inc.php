@@ -58,6 +58,19 @@ $instructors = $pdo->query("
         u.UserRoleId = 2
         AND di.IsApproved = 1
 ")->fetchAll(PDO::FETCH_ASSOC);
+
+// Fetch availability for instructors
+$availabilityByInstructor = [];
+
+$stmt = $pdo->query("
+    SELECT InstructorUserId, DayOfWeek, StartTime, EndTime
+    FROM InstructorAvailability
+    ORDER BY DayOfWeek, StartTime
+");
+
+foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $row) {
+    $availabilityByInstructor[$row['InstructorUserId']][] = $row;
+}
 ?>
 
 <div class="dashboard-container">
@@ -86,6 +99,32 @@ $instructors = $pdo->query("
                     <p><strong>License plate:</strong> <?= htmlspecialchars($instr['LicensePlate'] ?: 'N/A') ?></p>
                     <p><strong>Phone Number:</strong> <?= htmlspecialchars($instr['PhoneNumber'] ?: 'N/A') ?></p>
                     <p><strong>Address:</strong> <?= htmlspecialchars($instr['Address'] ?: 'N/A') ?></p>
+
+                    <?php
+                    $availability = $availabilityByInstructor[$instr['UserId']] ?? [];
+                    ?>
+
+                    <div class="availability-block">
+                        <strong>Availability:</strong>
+
+                        <?php if ($availability): ?>
+                            <ul class="availability-list">
+                                <?php
+                                $days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+                                foreach ($availability as $a):
+                                ?>
+                                    <li>
+                                        <?= $days[$a['DayOfWeek'] - 1] ?>
+                                        <?= substr($a['StartTime'], 0, 5) ?>
+                                        –
+                                        <?= substr($a['EndTime'], 0, 5) ?>
+                                    </li>
+                                <?php endforeach; ?>
+                            </ul>
+                        <?php else: ?>
+                            <p class="no-availability">No availability set</p>
+                        <?php endif; ?>
+                    </div>
 
                     <?php if ($lastRejectedInstructorId == $instr['UserId']): ?>
                         <p class="rejected-warning">
