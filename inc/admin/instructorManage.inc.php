@@ -433,43 +433,57 @@ foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $row) {
     <?php endif; ?>
 </div>
 
-<style>
-.modal {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.4);
-    justify-content: center;
-    align-items: center;
-    z-index: 999;
-}
-.modal-content {
-    background: #fff;
-    padding: 20px;
-    border-radius: 6px;
-    width: 320px;
-}
-</style>
-
 <script>
+function toggleModalById(id, isOpen) {
+    const modal = document.getElementById(id);
+    if (!modal) {
+        return;
+    }
+
+    modal.style.display = isOpen ? 'flex' : 'none';
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+}
+
 function openCarModal(id) {
-    document.getElementById('car-modal-' + id).style.display = 'flex';
+    toggleModalById('car-modal-' + id, true);
 }
+
 function closeCarModal(id) {
-    document.getElementById('car-modal-' + id).style.display = 'none';
+    toggleModalById('car-modal-' + id, false);
 }
+
 function openAddInstructorModal() {
-    document.getElementById('add-instructor-modal').style.display = 'flex';
+    toggleModalById('add-instructor-modal', true);
 }
 
 function closeAddInstructorModal() {
-    document.getElementById('add-instructor-modal').style.display = 'none';
+    toggleModalById('add-instructor-modal', false);
 }
 
 function openAvailabilityModal(id) {
-    document.getElementById('availability-modal-' + id).style.display = 'flex';
+    toggleModalById('availability-modal-' + id, true);
 }
+
 function closeAvailabilityModal(id) {
-    document.getElementById('availability-modal-' + id).style.display = 'none';
+    toggleModalById('availability-modal-' + id, false);
 }
+
+document.addEventListener('click', function (event) {
+    const modal = event.target.closest('.modal');
+    if (modal && event.target === modal) {
+        modal.style.display = 'none';
+        document.body.style.overflow = '';
+    }
+});
+
+document.addEventListener('keydown', function (event) {
+    if (event.key !== 'Escape') {
+        return;
+    }
+
+    document.querySelectorAll('.modal').forEach(function (modal) {
+        modal.style.display = 'none';
+    });
+    document.body.style.overflow = '';
+});
 </script>
